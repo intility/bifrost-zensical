@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 import pytest
-import zensical
+import zensical_ui
 
 ROOT = Path(__file__).parent.parent
 THEME_DIR = ROOT / "src" / "intility_bifrost_zensical" / "theme"
@@ -24,12 +24,15 @@ LAYERS_CSS = THEME_DIR / "assets" / "stylesheets" / "bifrost-layers.css"
 def test_layers_css_matches_installed_zensical():
     """bifrost-layers.css hardcodes Zensical's modern stylesheet filenames.
 
-    Zensical hardcodes those hashed names in its own base.html rather than
-    discovering them at build time, so a Zensical version bump can shift the
+    Since Zensical 0.0.74 the UI assets live in the separate `zensical-ui`
+    package, which hardcodes those hashed names in its own base.html rather
+    than discovering them at build time, so a version bump can shift the
     hash. Dependabot bumps the pin; this fails loudly (fix: one line) instead
     of a silently broken cascade layer.
     """
-    modern_dir = Path(zensical.__file__).parent / "templates/assets/stylesheets/modern"
+    modern_dir = (
+        Path(zensical_ui.__file__).parent / "templates/assets/stylesheets/modern"
+    )
     installed = sorted(p.name for p in modern_dir.glob("*.min.css"))
     assert installed, f"no stylesheets found in {modern_dir}"
 
