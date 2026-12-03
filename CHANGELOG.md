@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.4.0](https://github.com/intility/bifrost-zensical/compare/intility-bifrost-zensical-v0.3.0...intility-bifrost-zensical-v0.4.0) (2026-12-03)
+
+
+### Features
+
+* **docs:** enable and document llms.txt generation ([#85](https://github.com/intility/bifrost-zensical/issues/85)) ([9900c7b](https://github.com/intility/bifrost-zensical/commit/9900c7bcabccb4af1f8cc3d05de4633e126bbb7f))
+
+
+### Fixes
+
+* **ci:** use full git history in publish test job ([4f00657](https://github.com/intility/bifrost-zensical/commit/4f00657fa67beaf27a364648f94232a221d6cb24))
+
 ## [0.3.0](https://github.com/intility/bifrost-zensical/compare/intility-bifrost-zensical-v0.2.0...intility-bifrost-zensical-v0.3.0) (2026-12-03)
 
 
