@@ -20,7 +20,11 @@ kbd {
     border-radius: var(--bf-radius-xs);
 }
 
-/* Version badge */
+.md-source-file__fact {
+    font-size: var(--bf-font-size-s);
+    color: var(--bfc-base-c);
+}
+
 .bf-header-version {
     align-self: center;
     margin-left: 0.5rem;

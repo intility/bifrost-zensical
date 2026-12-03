@@ -26,6 +26,7 @@
 
 /* Material -> Bifrost mapping */
 body {
+    --md-text-font: var(--font-open-sans);
     --md-code-font-family: var(--bifrost-font-code);
 
     --md-primary-fg-color: var(--bfc-theme);
