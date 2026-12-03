@@ -24,6 +24,21 @@ search = {}
 awesome-nav = {}
 git-revision-date-localized = { type = "date" }
 
+[project.plugins.llmstxt]
+full_output = "llms-full.txt"
+markdown_description = """
+A packaged Zensical theme that applies Intility's Bifrost design
+system to documentation sites.
+"""
+
+[project.plugins.llmstxt.sections]
+Docs = [
+  { "index.md" = "Quick start, customization, and deployment" },
+  { "migrating.md" = "Migrate a bifrost-mkdocs site to this theme" },
+  { "changelog.md" = "Release history" },
+]
+Showcase = ["showcase/*"]
+
 # Declaring this key at all replaces Zensical's own default list, it doesn't
 # extend it (a theme can't set this key for you). So most lines below just
 # mirror Zensical's `DEFAULT_MARKDOWN_EXTENSIONS` verbatim, to not silently

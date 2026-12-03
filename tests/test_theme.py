@@ -76,3 +76,15 @@ def test_build_wires_up_the_theme(built_site: Path):
         encoding="utf-8"
     )
     assert "admonition" in messages_page
+
+
+def test_llms_txt_generated(built_site: Path):
+    """llms.txt lists the site's pages, llms-full.txt carries their content."""
+    llms = (built_site / "llms.txt").read_text(encoding="utf-8")
+    assert "migrating/index.md" in llms
+    assert "showcase/tables/index.md" in llms
+
+    full = (built_site / "llms-full.txt").read_text(encoding="utf-8")
+    assert "Quick Start" in full
+    # The revision-date aside must not leak into the extracted content.
+    assert "Last update" not in full
