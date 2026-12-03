@@ -22,6 +22,7 @@ repo = "fontawesome/brands/github"
 [project.plugins]
 search = {}
 awesome-nav = {}
+git-revision-date-localized = { type = "date" }
 
 # Declaring this key at all replaces Zensical's own default list, it doesn't
 # extend it (a theme can't set this key for you). So most lines below just

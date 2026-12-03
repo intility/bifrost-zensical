@@ -64,6 +64,7 @@ def test_build_wires_up_the_theme(built_site: Path):
     assert "assets/stylesheets/bifrost-layers.css" in home
     assert "javascripts/bifrost-theme.js" in home
     assert 'name="bifrost-version"' in home
+    assert "md-source-file" in home
 
     tables_page = (built_site / "showcase" / "tables" / "index.html").read_text(
         encoding="utf-8"
