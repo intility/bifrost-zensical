@@ -249,6 +249,46 @@ The `type` option accepts `date`, `datetime`, `timeago`, or `custom`; see the [Z
 
 The dates come from the git history of each page, so the build needs a full clone. The [reusable workflow](#existing-repo) checks out the full history already. If you build with your own workflow, set `fetch-depth: 0` on the checkout step. On a shallow clone the strict build fails instead of printing wrong dates.
 
+### Generate llms.txt
+
+Zensical can generate an [`llms.txt`](https://llmstxt.org/) file: a single markdown index of the site for language models and tooling. It is opt-in and needs `site_url`:
+
+=== "zensical.toml"
+
+    ```toml
+    [project.plugins.llmstxt]
+    ```
+
+=== "mkdocs.yml"
+
+    ```yaml
+    plugins:
+      - llmstxt
+    ```
+
+By default this emits `site/llms.txt` with the site name, description, and every page. Two options shape the output:
+
+- `sections` groups pages under headings, with optional one-line descriptions.
+- `full_output` writes a second file with the full content of every page.
+
+This site uses both; the relevant part of its config:
+
+```toml
+[project.plugins.llmstxt]
+full_output = "llms-full.txt"
+
+[project.plugins.llmstxt.sections]
+Docs = [
+  { "index.md" = "Quick start, customization, and deployment" },
+  { "migrating.md" = "Migrate a bifrost-mkdocs site to this theme" },
+]
+Showcase = ["showcase/*"]
+```
+
+A `preprocess` option accepts a script that defines `preprocess(html, output)` and returns modified HTML per page before extraction. Use it to strip content that should not reach the file. The default extraction already picks only the page content, so most sites do not need it.
+
+See this site's own [llms.txt](llms.txt) and [llms-full.txt](llms-full.txt) for live examples.
+
 ## Migrating from bifrost-mkdocs
 
 See the [migration guide](migrating.md) if you're on the old `intility-bifrost-mkdocs` plugin.
