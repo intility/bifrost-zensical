@@ -227,6 +227,28 @@ nav:
 
 A `.nav.yml` inside a subdirectory (for example `docs/guide/.nav.yml`) orders that section. Without `awesome-nav`, list pages in a standard `nav:` block instead.
 
+### Show Page Dates
+
+Zensical supports the `git-revision-date-localized` plugin natively, no separate package needed. It renders a "last update" line at the end of each page:
+
+=== "zensical.toml"
+
+    ```toml
+    [project.plugins]
+    git-revision-date-localized = { type = "date" }
+    ```
+
+=== "mkdocs.yml"
+
+    ```yaml
+    plugins:
+      - git-revision-date-localized
+    ```
+
+The `type` option accepts `date`, `datetime`, `timeago`, or `custom`; see the [Zensical plugin docs](https://zensical.org/docs/compatibility/mkdocs/plugins/) for the full option list.
+
+The dates come from the git history of each page, so the build needs a full clone. The [reusable workflow](#existing-repo) checks out the full history already. If you build with your own workflow, set `fetch-depth: 0` on the checkout step. On a shallow clone the strict build fails instead of printing wrong dates.
+
 ## Migrating from bifrost-mkdocs
 
 See the [migration guide](migrating.md) if you're on the old `intility-bifrost-mkdocs` plugin.

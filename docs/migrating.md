@@ -18,6 +18,8 @@ life on 2026-11-05. `intility-bifrost-zensical` is the replacement.
    [supported plugins](https://zensical.org/docs/compatibility/mkdocs/plugins/)
    list. Remove every plugin not on that list. `awesome-nav` is on it; add it
    if you want `.nav.yml` files instead of a central `nav:` block.
+   `git-revision-date-localized` is supported natively since Zensical 0.1.3,
+   so you can keep it.
 
     ```diff
      theme:
@@ -26,9 +28,10 @@ life on 2026-11-05. `intility-bifrost-zensical` is the replacement.
 
      plugins:
     -  - intility-bifrost
-    -  - git-revision-date-localized
-       - search
     +  - awesome-nav
+    +  - git-revision-date-localized
+       - search
+    -  - awesome-nav
     ```
 
 3. **Copy the `markdown_extensions` block** from the [Quick Start](index.md#quick-start).
